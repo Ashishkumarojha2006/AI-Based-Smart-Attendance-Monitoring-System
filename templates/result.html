@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <h2>AI Attendance System</h2>
+
+    <div>
+
+        <a href="/">Home</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/predict">Predict</a>
+
+        <a href="/history">History</a>
+
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Prediction Result</h1>
+
+        <h2>School: {{ school }}</h2>
+
+        <h2>Attendance Category:
+            <span class="prediction">{{ prediction }}</span>
+        </h2>
+
+        <h3>Confidence: {{ confidence }}%</h3>
+
+        <h3>Recommendation</h3>
+
+        <p>{{ recommendation }}</p>
+
+        <br>
+
+        <a href="/predict" class="button">Predict Again</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

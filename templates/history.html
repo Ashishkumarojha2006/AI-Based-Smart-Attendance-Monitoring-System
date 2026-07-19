@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+    <h2>AI Attendance System</h2>
+
+    <div>
+
+        <a href="/">Home</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/predict">Predict</a>
+
+        <a href="/history">History</a>
+
+    </div>
+
+</nav>
+
+    <h1>Prediction History</h1>
+
+<input type="text" id="searchInput" placeholder="Search by School..." onkeyup="searchTable()">
+
+<br><br>
+
+    <table id="historyTable" border="1" cellpadding="10">
+
+        <tr>
+            <th>School</th>
+            <th>Enrolled</th>
+            <th>Released</th>
+            <th>Year</th>
+            <th>Month</th>
+            <th>Day</th>
+            <th>Category</th>
+            <th>Confidence</th>
+        </tr>
+
+        {% for row in records %}
+
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>{{ row[7] }}%</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+    <script>
+function searchTable() {
+    let input = document.getElementById("searchInput");
+    let filter = input.value.toUpperCase();
+    let table = document.getElementById("historyTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let td = tr[i].getElementsByTagName("td")[0];
+
+        if (td) {
+            let txtValue = td.textContent || td.innerText;
+
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+</script>
+
+</body>
+</html>

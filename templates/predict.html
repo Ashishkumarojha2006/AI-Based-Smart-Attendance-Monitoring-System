@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predict Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>AI Attendance System</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Attendance Prediction</h1>
+
+    <form method="POST">
+
+        <select name="school" required>
+            <option value="">Select School</option>
+
+            {% for school in school_codes %}
+                <option value="{{ school }}">{{ school }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="number"
+               name="enrolled"
+               placeholder="Students Enrolled"
+               min="0"
+               required>
+
+        <input type="number"
+               name="released"
+               placeholder="Students Released"
+               min="0"
+               required>
+
+        <input type="number"
+               name="year"
+               placeholder="Year (2026)"
+               min="2020"
+               max="2035"
+               required>
+
+        <input type="number"
+               name="month"
+               placeholder="Month (1-12)"
+               min="1"
+               max="12"
+               required>
+
+        <input type="number"
+               name="day"
+               placeholder="Day (1-31)"
+               min="1"
+               max="31"
+               required>
+
+        <button type="submit">Predict Attendance</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

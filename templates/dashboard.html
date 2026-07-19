@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Based Smart Attendance Monitoring System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <h2>AI Attendance System</h2>
+
+    <div>
+
+        <a href="/">Home</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/predict">Predict</a>
+
+        <a href="/history">History</a>
+
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <h1>AI-Based Smart Attendance Monitoring System</h1>
+
+    <p class="subtitle">
+        Predict student attendance using Machine Learning and monitor prediction history.
+    </p>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Predictions</h3>
+            <h1>{{ stats.predictions }}</h1>
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>🤖 AI Prediction</h2>
+            <p>Predict attendance category using Machine Learning.</p>
+            <a href="/predict">Open Prediction</a>
+        </div>
+
+        <div class="card">
+            <h2>📊 Prediction History</h2>
+            <p>View all saved attendance predictions.</p>
+            <a href="/history">View History</a>
+        </div>
+
+        <div class="card">
+            <h2>💾 Database</h2>
+            <p>SQLite securely stores all prediction records.</p>
+        </div>
+
+        <div class="card" style="margin-top:30px;">
+    <h2>Attendance Prediction Distribution</h2>
+
+    <canvas id="attendanceChart"></canvas>
+</div>
+
+    </div>
+
+</div>
+
+<a href="/export_csv">
+    <button class="btn">Export CSV</button>
+</a>
+
+<script>
+const ctx = document.getElementById('attendanceChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['High', 'Medium', 'Low'],
+        datasets: [{
+            data: [
+                {{ distribution["High"] }},
+                {{ distribution["Medium"] }},
+                {{ distribution["Low"] }}
+            ]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+</script>
+
+</body>
+</html>
